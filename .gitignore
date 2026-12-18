@@ -1,0 +1,9 @@
+temporary screenshots/
+node_modules/
+brand_assets/
+CLAUDE (2).md
+screenshot.mjs
+serve.mjs
+
+.vercel
+.env*

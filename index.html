@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klar Księgowość Karolina Lis | Księgowość online dla firm z całej Polski</title>
+<meta name="description" content="Biuro rachunkowe online Klar Księgowość Karolina Lis. Ryczałt, KPiR, pełna księgowość, VAT i KSeF, kadry i płace. Zadzwoń: +48 000 000 000.">
+<link rel="icon" href="assets/sygnet.png">
+<link rel="canonical" href="https://karolina-lis.vercel.app/">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#0F2A1F">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Klar Księgowość Karolina Lis">
+<meta property="og:title" content="Klar Księgowość Karolina Lis | Księgowość online dla firm z całej Polski">
+<meta property="og:description" content="Biuro rachunkowe online Klar Księgowość Karolina Lis. Ryczałt, KPiR, pełna księgowość, VAT i KSeF, kadry i płace. Zadzwoń: +48 000 000 000.">
+<meta property="og:url" content="https://karolina-lis.vercel.app/">
+<meta property="og:image" content="https://karolina-lis.vercel.app/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  :root {
+    --ease-spring: cubic-bezier(.34, 1.36, .64, 1);
+    --shadow-raised: 0 1px 2px rgba(15,42,31,.06), 0 6px 16px -6px rgba(15,42,31,.10);
+    --shadow-float: 0 2px 4px rgba(15,42,31,.05), 0 18px 40px -12px rgba(15,42,31,.22), 0 40px 80px -30px rgba(15,42,31,.18);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    line-height: 1.7;
+    color: #0F2A1F;
+    background-color: #F4F6F1;
+    background-image:
+      radial-gradient(60rem 40rem at 85% -10%, rgba(108,194,74,.10), transparent 60%),
+      radial-gradient(50rem 40rem at -10% 30%, rgba(15,42,31,.06), transparent 60%);
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0.02 0 0 0 0 0.33 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3, .serif { font-family: "Newsreader", Georgia, serif; letter-spacing: -0.02em; line-height: 1.12; }
+  h1 { letter-spacing: -0.03em; }
+  .num { font-variant-numeric: tabular-nums lining-nums; }
+
+  /* karta terminów */
+  .deadline-card { background: #FCFDFA; box-shadow: var(--shadow-float); }
+  .date-tile { width: 3.25rem; height: 3.5rem; border-radius: .75rem; background: #F4F6F1; box-shadow: inset 0 0 0 1px #D8E0D4; }
+  .date-tile.is-next { background: #0F2A1F; color: #FCFDFA; box-shadow: 0 8px 18px -10px rgba(15,42,31,.7); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600;
+    transition: transform .35s var(--ease-spring), background-color .2s ease, box-shadow .2s ease, color .2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0) scale(.98); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid #6CC24A; outline-offset: 3px;
+  }
+  .btn-primary { background: #0F2A1F; color: #FCFDFA; box-shadow: 0 8px 20px -10px rgba(15,42,31,.6); }
+  .btn-primary:hover { background: #2F4A3D; box-shadow: 0 14px 26px -12px rgba(15,42,31,.6); }
+  .btn-ghost { color: #0F2A1F; box-shadow: inset 0 0 0 1.5px #0F2A1F; }
+  .btn-ghost:hover { background: rgba(15,42,31,.06); }
+  .btn-light { background: #FCFDFA; color: #0F2A1F; box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); }
+  .btn-light:hover { background: #fff; }
+  .btn-outline-light { color: #FCFDFA; box-shadow: inset 0 0 0 1.5px rgba(252,253,250,.6); }
+  .btn-outline-light:hover { background: rgba(252,253,250,.08); }
+
+  .navlink { position: relative; transition: color .2s ease; }
+  .navlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1.5px; background: #6CC24A; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease-spring); }
+  .navlink:hover::after, .navlink:focus-visible::after { transform: scaleX(1); }
+  .navlink:active { color: #6CC24A; }
+
+  .post { transition: background-color .2s ease; }
+  .post:hover { background-color: rgba(216,224,212,.3); }
+  .post:active { background-color: rgba(216,224,212,.5); }
+  .post .post-title { transition: color .2s ease; }
+  .post:hover .post-title { color: #2F4A3D; }
+  .post-thumb { position: relative; overflow: hidden; border-radius: .9rem; box-shadow: 0 1px 2px rgba(15,42,31,.06), 0 6px 16px -6px rgba(15,42,31,.14); }
+  .post-thumb::after { content: ""; position: absolute; inset: 0; background: #2F4A3D; mix-blend-mode: multiply; opacity: .06; }
+  .post-thumb img { transition: transform .6s var(--ease-spring); }
+  .post:hover .post-thumb img { transform: scale(1.04); }
+  @media (prefers-reduced-motion: reduce) { .post-thumb img { transition: none; } }
+  .post .read { text-decoration: underline; text-decoration-color: #6CC24A; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+
+  .svc-row { transition: background-color .2s ease; }
+  .svc-row:hover { background-color: rgba(216,224,212,.3); }
+
+  details summary { list-style: none; cursor: pointer; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary .plus { transition: transform .35s var(--ease-spring); }
+  details[open] summary .plus { transform: rotate(45deg); }
+  details summary:hover h3 { color: #2F4A3D; }
+  details summary:active h3 { color: #6CC24A; }
+
+  .field { width: 100%; background: #FCFDFA; border: 1px solid #D8E0D4; border-radius: .6rem; padding: .75rem .9rem; transition: border-color .2s ease, box-shadow .2s ease; }
+  .field:hover { border-color: #A8B8A6; }
+  .field:focus { border-color: #0F2A1F; box-shadow: 0 0 0 4px rgba(108,194,74,.15); outline: none; }
+
+  .entry { opacity: 0; transform: translateX(-10px); }
+  .entries-ready .entry { opacity: 1; transform: none; transition: opacity .6s ease, transform .7s var(--ease-spring); }
+  .cookie { transform: translateY(16px); opacity: 0; transition: transform .5s var(--ease-spring), opacity .3s ease; }
+  .cookie.is-on { transform: none; opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .entry, .entries-ready .entry { opacity: 1; transform: none; transition: none; }
+    .btn, .navlink::after, details summary .plus, .cookie { transition: none; }
+  }
+
+  .photo-wrap { position: relative; overflow: hidden; border-radius: 1.25rem 1.25rem 1.25rem .25rem; box-shadow: 0 30px 60px -20px rgba(0,0,0,.55); }
+  .photo-wrap::before { content: ""; position: absolute; inset: 0; background: #2F4A3D; mix-blend-mode: multiply; opacity: .1; z-index: 1; }
+  .photo-wrap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,26,18,.75), transparent 45%); z-index: 2; }
+  .logo-light { filter: brightness(0) invert(1); }
+
+  /* kalendarz rezerwacji */
+  .bk { display: grid; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .bk { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+  .bk-cal { padding: 1.75rem 1.5rem 1.5rem; }
+  .bk-side { padding: 1.75rem 1.5rem; border-top: 1px solid #D8E0D4; background: rgba(244,246,241,.6); }
+  @media (min-width: 640px) { .bk-cal { padding: 2.25rem 2rem 2rem; } .bk-side { padding: 2.25rem 2rem; border-top: 0; border-left: 1px solid #D8E0D4; } }
+  .bk-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .bk-nav { display: flex; gap: .35rem; }
+  .bk-nav button { width: 2.25rem; height: 2.25rem; border-radius: 999px; display: grid; place-items: center; color: #0F2A1F; box-shadow: inset 0 0 0 1px #D8E0D4; transition: background-color .2s ease, opacity .2s ease; }
+  .bk-nav button:hover:not(:disabled) { background: rgba(15,42,31,.06); }
+  .bk-nav button:disabled { opacity: .35; cursor: default; }
+  .bk-dow, .bk-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; }
+  .bk-dow { margin-top: 1.25rem; font-size: .75rem; color: #5C6B62; text-align: center; text-transform: uppercase; letter-spacing: .06em; }
+  .bk-days { margin-top: .5rem; }
+  .bk-day { position: relative; aspect-ratio: 1; border-radius: .7rem; display: grid; place-items: center; font-size: .95rem; color: #A8B8A6; }
+  button.bk-day { color: #0F2A1F; font-weight: 600; background: #FCFDFA; box-shadow: inset 0 0 0 1px #D8E0D4; transition: background-color .2s ease, box-shadow .2s ease, color .2s ease, transform .3s var(--ease-spring); }
+  button.bk-day::after { content: ""; position: absolute; bottom: 18%; width: 4px; height: 4px; border-radius: 50%; background: #6CC24A; }
+  button.bk-day:hover { box-shadow: inset 0 0 0 1.5px #0F2A1F; transform: translateY(-1px); }
+  button.bk-day[aria-pressed="true"] { background: #0F2A1F; color: #FCFDFA; box-shadow: 0 8px 18px -10px rgba(15,42,31,.7); }
+  button.bk-day[aria-pressed="true"]::after { background: #B5E8A0; }
+  .bk-day.is-today { text-decoration: underline; text-decoration-color: #6CC24A; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .bk-legend { margin-top: 1rem; display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: #5C6B62; }
+  .bk-dot { width: 6px; height: 6px; border-radius: 50%; background: #6CC24A; }
+  .bk-slots { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .bk-slot { padding: .6rem .25rem; border-radius: .6rem; font-weight: 600; font-size: .9rem; color: #0F2A1F; background: #FCFDFA; box-shadow: inset 0 0 0 1px #D8E0D4; transition: background-color .2s ease, box-shadow .2s ease, color .2s ease; }
+  .bk-slot:hover { box-shadow: inset 0 0 0 1.5px #0F2A1F; }
+  .bk-slot[aria-pressed="true"] { background: #0F2A1F; color: #FCFDFA; }
+  .bk-empty { grid-column: 1 / -1; font-size: .9rem; color: #5C6B62; }
+  .bk-back { font-size: .9rem; font-weight: 500; text-decoration: underline; text-decoration-color: #6CC24A; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .bk-back:hover { color: #2F4A3D; }
+  .bk-ok { width: 2.75rem; height: 2.75rem; border-radius: 999px; display: grid; place-items: center; background: #6CC24A; color: #0F2A1F; }
+  .bk button:focus-visible { outline: 2px solid #6CC24A; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { button.bk-day, .bk-slot { transition: none; } button.bk-day:hover { transform: none; } }
+</style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "AccountingService",
+  "name": "Klar Księgowość Karolina Lis",
+  "url": "https://karolina-lis.vercel.app/",
+  "image": "https://karolina-lis.vercel.app/assets/og-image.jpg",
+  "logo": "https://karolina-lis.vercel.app/assets/logo-640.png",
+  "telephone": "+48000000000",
+  "email": "biuro@example.com",
+  "areaServed": {
+   "@type": "Country",
+   "name": "Polska"
+  },
+  "founder": {
+   "@type": "Person",
+   "name": "Karolina Lis",
+   "jobTitle": "Księgowa"
+  },
+  "knowsLanguage": "pl",
+  "description": "Biuro rachunkowe online: ryczałt, KPiR, pełna księgowość, VAT i KSeF, kadry i płace dla firm z całej Polski."
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "Czy musimy się spotykać osobiście?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Nie. Pracuję w pełni online, więc współpracujemy bez względu na to, gdzie jest Twoja firma. Dokumenty przesyłasz mailem lub zdjęciem, faktury z KSeF pobieram sama, a rozmawiamy przez telefon lub wideo."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Ile kosztuje prowadzenie księgowości?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Wycenę ustalam indywidualnie. Zależy od formy opodatkowania, liczby dokumentów i pracowników. Napisz lub zadzwoń, a podam stałą miesięczną kwotę."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Czy mogę zmienić księgową w trakcie roku?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Tak, od dowolnego miesiąca. Przejmuję dokumentację od poprzedniego biura i sprawdzam ostatnie rozliczenia, żeby nic nie umknęło przy zmianie."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Co z KSeF i e-fakturami?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Pomagam nadać uprawnienia w Krajowym Systemie e-Faktur, a faktury zakupowe pobieram stamtąd sama. Nie musisz ich do mnie przesyłać."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Zakładam firmę. Od czego zacząć?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Od rozmowy, zanim złożysz wniosek do CEIDG. Wybór formy opodatkowania, ulgi na start i preferencyjnego ZUS wpływa na koszty przez cały pierwszy rok."
+    }
+   }
+  ]
+ }
+]
+</script>
+</head>
+<body class="min-h-screen pb-[4.5rem] md:pb-0">
+
+<!-- Nagłówek -->
+<header class="sticky top-0 z-40 bg-paper/85 backdrop-blur border-b border-line/70">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 h-16 flex items-center justify-between gap-6">
+    <a href="#" class="block rounded shrink-0" aria-label="Klar Księgowość Karolina Lis, strona główna">
+      <img src="assets/logo-640.png" alt="Klar Księgowość Karolina Lis" class="h-6 sm:h-7 w-auto" width="2042" height="316">
+    </a>
+    <nav class="hidden lg:flex items-center gap-5 xl:gap-8 text-[0.95rem] whitespace-nowrap" aria-label="Główna nawigacja">
+      <a class="navlink" href="#uslugi">Usługi</a>
+      <a class="navlink" href="#o-mnie">O mnie</a>
+      <a class="navlink" href="#wspolpraca">Jak zaczynamy</a>
+      <a class="navlink" href="#blog">Blog</a>
+      <a class="navlink" href="#pytania">Pytania</a>
+      <a class="navlink num hidden xl:inline" href="tel:+48000000000">+48 000 000 000</a>
+      <a class="btn btn-primary !py-2 !px-5 text-sm whitespace-nowrap" href="#konsultacja">Umów konsultację</a>
+    </nav>
+    <button id="menuBtn" class="lg:hidden rounded-lg p-2 hover:bg-ink/5 active:bg-ink/10" aria-expanded="false" aria-controls="mobileMenu" aria-label="Otwórz menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    </button>
+  </div>
+  <nav id="mobileMenu" class="lg:hidden hidden border-t border-line/70 px-5 py-4 flex-col gap-3 text-lg" aria-label="Menu mobilne">
+    <a class="py-1" href="#uslugi">Usługi</a>
+    <a class="py-1" href="#o-mnie">O mnie</a>
+    <a class="py-1" href="#wspolpraca">Jak zaczynamy</a>
+    <a class="py-1" href="#blog">Blog</a>
+    <a class="py-1" href="#pytania">Pytania</a>
+    <a class="py-1" href="#kontakt">Kontakt</a>
+    <a class="btn btn-primary mt-2" href="#konsultacja">Umów konsultację</a>
+  </nav>
+</header>
+
+<main class="overflow-x-clip">
+  <!-- Hero -->
+  <section class="mx-auto max-w-6xl px-5 sm:px-8 pt-14 pb-20 md:pt-24 md:pb-28 grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-10 items-center">
+    <div class="md:col-span-7 min-w-0">
+      <h1 class="text-[2.6rem] sm:text-6xl lg:text-[4.4rem] font-normal">
+        Pilnuję terminów i&nbsp;liczb. Ty prowadzisz firmę.
+      </h1>
+      <p class="mt-7 text-lg text-ink-soft max-w-[34rem]">
+        Prowadzę księgowość jednoosobowych firm i&nbsp;spółek z&nbsp;całej Polski, w&nbsp;pełni online. Rozliczam PIT, CIT, VAT i&nbsp;ZUS, obsługuję KSeF oraz kadry i&nbsp;płace. Na pytania odpowiadam sama, prostym językiem.
+      </p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="#konsultacja">Umów bezpłatną konsultację</a>
+        <a class="btn btn-ghost num" href="tel:+48000000000">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+          Zadzwoń: +48 000 000 000
+        </a>
+      </div>
+      <div class="mt-12 flex items-center gap-4 border-t border-line pt-6 max-w-lg">
+        <img src="assets/karolina-avatar.jpg" alt="" class="h-14 w-14 rounded-full object-cover object-[50%_18%] ring-2 ring-sheet" style="box-shadow: var(--shadow-raised)" width="56" height="56">
+        <p class="text-sm leading-snug text-muted"><span class="text-ink font-medium text-base">Karolina Lis</span><br>Księgowa. Prowadzę firmy z&nbsp;całej Polski.</p>
+      </div>
+    </div>
+
+    <!-- Karta: najbliższe terminy -->
+    <aside class="md:col-span-5 relative min-w-0" aria-labelledby="terminyTitle">
+      <div class="absolute -inset-10 -z-0 pointer-events-none" aria-hidden="true" style="background: radial-gradient(closest-side, rgba(108,194,74,.18), transparent)"></div>
+      <div class="deadline-card relative rounded-[1.5rem] overflow-hidden">
+        <div class="bg-ink text-paper px-6 sm:px-7 pt-6 pb-5">
+          <h2 id="terminyTitle" class="serif text-[1.7rem]">Najbliższe terminy</h2>
+          <p class="mt-1 text-sm text-paper/70">Dziś: <span id="today" class="num text-paper"></span></p>
+        </div>
+        <ol id="deadlines" class="num divide-y divide-line px-6 sm:px-7" aria-live="polite"></ol>
+        <p class="flex gap-2.5 items-start border-t border-line bg-paper/60 px-6 sm:px-7 py-4 text-[0.8rem] leading-relaxed text-muted">
+          <svg class="mt-0.5 shrink-0 text-sky" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Terminy w&nbsp;weekend lub święto przesuwam na najbliższy dzień roboczy. Moi klienci nie muszą ich pamiętać.
+        </p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Jak pracujemy online -->
+  <section id="online" class="bg-ink text-paper" aria-labelledby="onlineTitle">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 py-20 md:py-24 grid md:grid-cols-12 gap-10 md:gap-12">
+      <div class="md:col-span-5">
+        <h2 id="onlineTitle" class="text-4xl sm:text-5xl">Księgowość bez wychodzenia z&nbsp;domu</h2>
+        <p class="mt-5 text-lg text-paper/80 max-w-md">Dokumenty, pytania i&nbsp;rozliczenia załatwiamy online. Ty prowadzisz firmę, skąd chcesz, a&nbsp;ja pilnuję reszty.</p>
+      </div>
+      <ul class="md:col-span-7 grid sm:grid-cols-2 gap-x-10 gap-y-9">
+        <li class="border-t border-paper/20 pt-5">
+          <h3 class="text-xl">Dokumenty online</h3>
+          <p class="mt-2 text-paper/70">Przesyłasz je mailem albo zdjęciem z&nbsp;telefonu. Faktury z&nbsp;KSeF pobieram sama.</p>
+        </li>
+        <li class="border-t border-paper/20 pt-5">
+          <h3 class="text-xl">Stały kontakt</h3>
+          <p class="mt-2 text-paper/70">Piszesz lub dzwonisz bezpośrednio do mnie, bez infolinii i&nbsp;zmieniających się opiekunów.</p>
+        </li>
+        <li class="border-t border-paper/20 pt-5">
+          <h3 class="text-xl">Przypomnienia o&nbsp;terminach</h3>
+          <p class="mt-2 text-paper/70">Przed terminem dostajesz jedną wiadomość: ile zapłacić i&nbsp;do kiedy.</p>
+        </li>
+        <li class="border-t border-paper/20 pt-5">
+          <h3 class="text-xl">Zmiany w&nbsp;przepisach</h3>
+          <p class="mt-2 text-paper/70">Informuję Cię o&nbsp;zmianach, które dotyczą Twojej firmy, zanim zaczną obowiązywać.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Dla kogo -->
+  <section class="border-y border-line/80 bg-sheet/60">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 py-16 md:py-20 grid md:grid-cols-12 gap-10">
+      <h2 class="md:col-span-4 text-3xl sm:text-4xl">Z kim pracuję</h2>
+      <ul class="md:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-8">
+        <li>
+          <h3 class="text-xl">Jednoosobowe działalności</h3>
+          <p class="mt-2 text-muted">Ryczałt, skala podatkowa lub podatek liniowy. Co roku sprawdzam, czy Twoja forma opodatkowania nadal się opłaca.</p>
+        </li>
+        <li>
+          <h3 class="text-xl">Spółki z o.o. i&nbsp;spółki osobowe</h3>
+          <p class="mt-2 text-muted">Pełna księgowość, CIT lub estoński CIT, sprawozdanie finansowe i&nbsp;wysyłka do KRS.</p>
+        </li>
+        <li>
+          <h3 class="text-xl">Osoby zakładające firmę</h3>
+          <p class="mt-2 text-muted">Wpis do CEIDG, kody PKD, ulga na start, preferencyjny ZUS i&nbsp;mały ZUS plus bez zgadywania.</p>
+        </li>
+        <li>
+          <h3 class="text-xl">Firmy zatrudniające ludzi</h3>
+          <p class="mt-2 text-muted">Umowy o&nbsp;pracę i&nbsp;zlecenia, listy płac, PPK i&nbsp;deklaracje ZUS w&nbsp;jednym miejscu.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Usługi -->
+  <section id="uslugi" class="mx-auto max-w-6xl px-5 sm:px-8 py-20 md:py-28 scroll-mt-16">
+    <div class="max-w-2xl">
+      <h2 class="text-4xl sm:text-5xl">Usługi</h2>
+      <p class="mt-5 text-lg text-ink-soft">Cenę ustalam indywidualnie. Zależy od formy działalności, liczby dokumentów w&nbsp;miesiącu i&nbsp;tego, czy zatrudniasz pracowników. Po krótkiej rozmowie dostajesz stałą miesięczną kwotę.</p>
+    </div>
+
+    <div class="mt-12 rounded-2xl bg-sheet overflow-hidden" style="box-shadow: var(--shadow-raised)">
+      <table class="w-full text-left">
+        <caption class="sr-only">Zakres usług księgowych</caption>
+        <thead class="hidden sm:table-header-group text-sm text-muted border-b border-line">
+          <tr>
+            <th scope="col" class="font-medium px-6 py-4 w-[32%]">Usługa</th>
+            <th scope="col" class="font-medium px-6 py-4">Co obejmuje</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-line">
+          <tr class="svc-row block sm:table-row px-6 py-6 sm:p-0">
+            <th scope="row" class="block sm:table-cell sm:px-6 sm:py-7 align-top serif text-xl font-normal">Ryczałt</th>
+            <td class="block sm:table-cell sm:px-6 sm:py-7 align-top text-muted mt-2 sm:mt-0">Ewidencja przychodów, VAT i&nbsp;JPK_V7, składki ZUS i&nbsp;zdrowotna, roczne zeznanie PIT-28.</td>
+          </tr>
+          <tr class="svc-row block sm:table-row px-6 py-6 sm:p-0">
+            <th scope="row" class="block sm:table-cell sm:px-6 sm:py-7 align-top serif text-xl font-normal">Księga przychodów i&nbsp;rozchodów</th>
+            <td class="block sm:table-cell sm:px-6 sm:py-7 align-top text-muted mt-2 sm:mt-0">KPiR na skali lub podatku liniowym, zaliczki na PIT, VAT i&nbsp;JPK_V7, środki trwałe, zeznanie PIT-36 lub PIT-36L.</td>
+          </tr>
+          <tr class="svc-row block sm:table-row px-6 py-6 sm:p-0">
+            <th scope="row" class="block sm:table-cell sm:px-6 sm:py-7 align-top serif text-xl font-normal">Pełna księgowość</th>
+            <td class="block sm:table-cell sm:px-6 sm:py-7 align-top text-muted mt-2 sm:mt-0">Księgi rachunkowe spółek, CIT-8 lub estoński CIT, VAT, sprawozdanie finansowe i&nbsp;wysyłka do KRS.</td>
+          </tr>
+          <tr class="svc-row block sm:table-row px-6 py-6 sm:p-0">
+            <th scope="row" class="block sm:table-cell sm:px-6 sm:py-7 align-top serif text-xl font-normal">Kadry i&nbsp;płace</th>
+            <td class="block sm:table-cell sm:px-6 sm:py-7 align-top text-muted mt-2 sm:mt-0">Umowy o&nbsp;pracę i&nbsp;zlecenia, listy płac, zgłoszenia i&nbsp;deklaracje ZUS, PPK, PIT-11.</td>
+          </tr>
+          <tr class="svc-row block sm:table-row px-6 py-6 sm:p-0">
+            <th scope="row" class="block sm:table-cell sm:px-6 sm:py-7 align-top serif text-xl font-normal">Zakładanie firmy i&nbsp;wsparcie</th>
+            <td class="block sm:table-cell sm:px-6 sm:py-7 align-top text-muted mt-2 sm:mt-0">Pomoc przy rejestracji w&nbsp;CEIDG i&nbsp;VAT, wybór formy opodatkowania, wyjaśnianie przepisów i&nbsp;interpretacji w&nbsp;prosty sposób.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+      <p class="text-sm text-muted max-w-xl">W każdej usłudze: faktury z&nbsp;KSeF pobieram sama, przypominam o&nbsp;terminach i&nbsp;reprezentuję Cię przed urzędem skarbowym i&nbsp;ZUS. Działalność jest objęta obowiązkowym ubezpieczeniem OC.</p>
+      <a class="btn btn-primary shrink-0" href="#kontakt">Poproś o wycenę</a>
+    </div>
+  </section>
+
+  <!-- O mnie -->
+  <section id="o-mnie" class="bg-ink text-paper scroll-mt-16">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-5">
+        <figure class="photo-wrap aspect-[4/5] max-w-sm">
+          <img src="assets/karolina-800.jpg" alt="Karolina Lis, księgowa, właścicielka biura Klar Księgowość" class="w-full h-full object-cover object-[50%_20%]" width="800" height="1200" loading="lazy">
+          <figcaption class="absolute z-10 bottom-5 left-5 right-5 text-paper">
+            <span class="serif text-2xl block">Karolina Lis</span>
+            <span class="text-sm text-paper/80">księgowa, Klar Księgowość</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="md:col-span-7">
+        <h2 class="text-4xl sm:text-5xl">Księgowość nie musi być sztywna i&nbsp;skomplikowana.</h2>
+        <div class="mt-7 space-y-5 text-paper/85 text-lg max-w-[36rem]">
+          <p>Za Klar Księgowość stoję ja: doświadczona księgowa, która nie boi się wyzwań i&nbsp;lubi mieć wszystko pod kontrolą. Każdą firmę prowadzę osobiście, więc nie przekazuję Cię kolejnym opiekunom.</p>
+          <p>Łączę wiedzę z&nbsp;praktyką i&nbsp;pomagam klientom podejmować dobre, bezpieczne decyzje. Możesz prowadzić biznes, skąd chcesz. Ja zadbam o&nbsp;resztę.</p>
+        </div>
+        <ul class="mt-10 grid sm:grid-cols-2 gap-x-8 gap-y-4 text-[0.95rem] border-t border-paper/15 pt-8">
+          <li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 rounded-full bg-sky shrink-0" aria-hidden="true"></span>Studia wyższe na kierunku finanse i&nbsp;rachunkowość</li>
+          <li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 rounded-full bg-sky shrink-0" aria-hidden="true"></span>Studia podyplomowe z&nbsp;zakresu podatków</li>
+          <li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 rounded-full bg-sky shrink-0" aria-hidden="true"></span>Ubezpieczenie OC biura rachunkowego</li>
+          <li class="flex gap-3"><span class="mt-[0.6rem] h-1.5 w-1.5 rounded-full bg-sky shrink-0" aria-hidden="true"></span>Obsługa KSeF i&nbsp;e-faktur</li>
+        </ul>
+        <div class="mt-10 flex flex-wrap gap-3">
+          <a class="btn btn-light" href="#konsultacja">Umów konsultację</a>
+          <a class="btn btn-outline-light num" href="tel:+48000000000">+48 000 000 000</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dlaczego warto -->
+  <section class="mx-auto max-w-6xl px-5 sm:px-8 py-20 md:py-28 grid md:grid-cols-12 gap-12">
+    <div class="md:col-span-4">
+      <h2 class="text-3xl sm:text-4xl">Dlaczego warto ze mną pracować</h2>
+      <p class="mt-5 text-muted">Księgowość to coś więcej niż wprowadzanie danych. To realne wsparcie w&nbsp;prowadzeniu firmy.</p>
+    </div>
+    <ul class="md:col-span-8 grid sm:grid-cols-2 gap-x-10 gap-y-10">
+      <li class="border-t-2 border-ink pt-5">
+        <h3 class="text-xl">Partnerskie podejście</h3>
+        <p class="mt-2 text-muted">Nie zostawiam Cię samego z&nbsp;problemem. Trudne tematy tłumaczę po ludzku i&nbsp;mówię wprost, co trzeba zrobić.</p>
+      </li>
+      <li class="border-t-2 border-ink pt-5">
+        <h3 class="text-xl">Szybkie odpowiedzi</h3>
+        <p class="mt-2 text-muted">Masz stały kontakt mailowy i&nbsp;telefoniczny ze mną, a&nbsp;nie z&nbsp;infolinią.</p>
+      </li>
+      <li class="border-t-2 border-ink pt-5">
+        <h3 class="text-xl">Aktualne przepisy</h3>
+        <p class="mt-2 text-muted">KSeF, zmiany w&nbsp;składce zdrowotnej, nowe limity. Śledzę je za Ciebie i&nbsp;informuję, co zmienia się w&nbsp;Twojej firmie.</p>
+      </li>
+      <li class="border-t-2 border-ink pt-5">
+        <h3 class="text-xl">Spokój</h3>
+        <p class="mt-2 text-muted">Wszystko jest dopilnowane na czas. Wiesz, co dzieje się z&nbsp;Twoimi finansami. Bez niedomówień, bez stresu.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Jak zaczynamy -->
+  <section id="wspolpraca" class="border-y border-line/80 bg-sheet/60 scroll-mt-16">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 py-20 md:py-28">
+      <h2 class="text-4xl sm:text-5xl max-w-xl">Jak zaczynamy współpracę</h2>
+      <ol class="mt-14 grid md:grid-cols-4 gap-10 md:gap-8">
+        <li class="relative md:border-t md:border-line md:pt-8">
+          <span class="serif num text-5xl text-sky">1</span>
+          <h3 class="mt-3 text-xl">Rozmowa</h3>
+          <p class="mt-2 text-muted">Krótka rozmowa przez telefon lub online. Pytam o&nbsp;branżę, liczbę faktur i&nbsp;plany. Bezpłatnie.</p>
+        </li>
+        <li class="relative md:border-t md:border-line md:pt-8">
+          <span class="serif num text-5xl text-sky">2</span>
+          <h3 class="mt-3 text-xl">Wycena i&nbsp;umowa</h3>
+          <p class="mt-2 text-muted">Dostajesz stałą miesięczną cenę. Umowę podpisujemy elektronicznie.</p>
+        </li>
+        <li class="relative md:border-t md:border-line md:pt-8">
+          <span class="serif num text-5xl text-sky">3</span>
+          <h3 class="mt-3 text-xl">Pełnomocnictwa</h3>
+          <p class="mt-2 text-muted">Składamy pełnomocnictwa do US, ZUS i&nbsp;KSeF. Przejmuję dokumenty od poprzedniego biura.</p>
+        </li>
+        <li class="relative md:border-t md:border-line md:pt-8">
+          <span class="serif num text-5xl text-sky">4</span>
+          <h3 class="mt-3 text-xl">Comiesięczny rytm</h3>
+          <p class="mt-2 text-muted">Dokumenty przesyłasz online, np. zdjęciem. Przed terminem dostajesz kwoty do zapłaty.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Blog -->
+  <section id="blog" class="mx-auto max-w-6xl px-5 sm:px-8 pt-20 md:pt-28 scroll-mt-16" aria-labelledby="blogTitle">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-12">
+      <div class="md:col-span-4">
+        <h2 id="blogTitle" class="text-4xl sm:text-5xl">Blog</h2>
+        <p class="mt-5 text-lg text-ink-soft">Krótko i&nbsp;konkretnie o&nbsp;zmianach, które w&nbsp;2027&nbsp;r. dotkną Twoją firmę. Piszę to, co mówię klientom przy telefonie.</p>
+      </div>
+      <ul class="md:col-span-8 border-b border-line">
+        <li class="border-t-2 border-ink">
+          <a class="post -mx-3 px-3 py-7 rounded-xl grid sm:grid-cols-[13rem_1fr] gap-5 sm:gap-7 items-start" href="blog-ksef-2027.html">
+            <span class="post-thumb block aspect-[16/9] bg-line"><img src="assets/blog/ksef-2027-640.jpg" alt="" class="w-full h-full object-cover" width="640" height="360" loading="lazy"></span>
+            <div class="min-w-0">
+            <p class="text-sm text-muted num"><time datetime="2026-12-15">15 grudnia 2026</time>, 5 min czytania</p>
+            <h3 class="post-title mt-2 text-2xl sm:text-[1.75rem]">KSeF od 1&nbsp;stycznia 2027&nbsp;r. Co muszą zrobić najmniejsze firmy</h3>
+            <p class="mt-3 text-muted max-w-[60ch]">Koniec wyjątku dla sprzedaży do 10&nbsp;000&nbsp;zł miesięcznie i&nbsp;faktur z&nbsp;kasy. Sprawdź, czy Cię to dotyczy, i&nbsp;przygotuj się w&nbsp;pięciu krokach.</p>
+            <span class="read mt-4 inline-block font-medium">Czytaj artykuł</span>
+          </div>
+          </a>
+        </li>
+        <li class="border-t border-line">
+          <a class="post -mx-3 px-3 py-7 rounded-xl grid sm:grid-cols-[13rem_1fr] gap-5 sm:gap-7 items-start" href="blog-forma-opodatkowania-2027.html">
+            <span class="post-thumb block aspect-[16/9] bg-line"><img src="assets/blog/forma-opodatkowania-2027-640.jpg" alt="" class="w-full h-full object-cover" width="640" height="360" loading="lazy"></span>
+            <div class="min-w-0">
+            <p class="text-sm text-muted num"><time datetime="2026-12-15">15 grudnia 2026</time>, 6 min czytania</p>
+            <h3 class="post-title mt-2 text-2xl sm:text-[1.75rem]">Forma opodatkowania na 2027&nbsp;r. Do kiedy ją zmienić i&nbsp;co policzyć</h3>
+            <p class="mt-3 text-muted max-w-[60ch]">Skala, podatek liniowy czy ryczałt? Masz czas do 20&nbsp;lutego 2027&nbsp;r. Pokazuję, od czego zależy wybór i&nbsp;jak złożyć zmianę w&nbsp;CEIDG.</p>
+            <span class="read mt-4 inline-block font-medium">Czytaj artykuł</span>
+          </div>
+          </a>
+        </li>
+        <li class="border-t border-line">
+          <a class="post -mx-3 px-3 py-7 rounded-xl grid sm:grid-cols-[13rem_1fr] gap-5 sm:gap-7 items-start" href="blog-skladki-zus-2027.html">
+            <span class="post-thumb block aspect-[16/9] bg-line"><img src="assets/blog/skladki-zus-2027-640.jpg" alt="" class="w-full h-full object-cover" width="640" height="360" loading="lazy"></span>
+            <div class="min-w-0">
+            <p class="text-sm text-muted num"><time datetime="2026-12-15">15 grudnia 2026</time>, 4 min czytania</p>
+            <h3 class="post-title mt-2 text-2xl sm:text-[1.75rem]">Składki ZUS w&nbsp;2027&nbsp;r. Ile zapłacisz jako przedsiębiorca</h3>
+            <p class="mt-3 text-muted max-w-[60ch]">Duży ZUS przekroczy 2000&nbsp;zł, preferencyjny wzrośnie do 469,85&nbsp;zł. Wszystkie kwoty w&nbsp;jednej tabeli i&nbsp;sposób na miesiąc bez składek.</p>
+            <span class="read mt-4 inline-block font-medium">Czytaj artykuł</span>
+          </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="pytania" class="mx-auto max-w-3xl px-5 sm:px-8 py-20 md:py-28 scroll-mt-16">
+    <h2 class="text-4xl sm:text-5xl">Częste pytania</h2>
+    <div class="mt-10 divide-y divide-line border-y border-line">
+      <details class="group py-6">
+        <summary class="flex justify-between gap-6 items-start rounded">
+          <h3 class="text-xl sm:text-2xl transition-colors">Czy musimy się spotykać osobiście?</h3>
+          <span class="plus serif text-3xl leading-none text-sky shrink-0" aria-hidden="true">+</span>
+        </summary>
+        <p class="mt-4 text-muted max-w-[60ch]">Nie. Pracuję w&nbsp;pełni online, więc współpracujemy bez względu na to, gdzie jest Twoja firma. Dokumenty przesyłasz mailem lub zdjęciem, faktury z&nbsp;KSeF pobieram sama, a&nbsp;rozmawiamy przez telefon lub wideo.</p>
+      </details>
+      <details class="group py-6">
+        <summary class="flex justify-between gap-6 items-start rounded">
+          <h3 class="text-xl sm:text-2xl transition-colors">Ile kosztuje prowadzenie księgowości?</h3>
+          <span class="plus serif text-3xl leading-none text-sky shrink-0" aria-hidden="true">+</span>
+        </summary>
+        <p class="mt-4 text-muted max-w-[60ch]">Wycenę ustalam indywidualnie. Zależy od formy opodatkowania, liczby dokumentów i&nbsp;pracowników. Napisz lub zadzwoń, a&nbsp;podam stałą miesięczną kwotę.</p>
+      </details>
+      <details class="group py-6">
+        <summary class="flex justify-between gap-6 items-start rounded">
+          <h3 class="text-xl sm:text-2xl transition-colors">Czy mogę zmienić księgową w&nbsp;trakcie roku?</h3>
+          <span class="plus serif text-3xl leading-none text-sky shrink-0" aria-hidden="true">+</span>
+        </summary>
+        <p class="mt-4 text-muted max-w-[60ch]">Tak, od dowolnego miesiąca. Przejmuję dokumentację od poprzedniego biura i&nbsp;sprawdzam ostatnie rozliczenia, żeby nic nie umknęło przy zmianie.</p>
+      </details>
+      <details class="group py-6">
+        <summary class="flex justify-between gap-6 items-start rounded">
+          <h3 class="text-xl sm:text-2xl transition-colors">Co z&nbsp;KSeF i&nbsp;e-fakturami?</h3>
+          <span class="plus serif text-3xl leading-none text-sky shrink-0" aria-hidden="true">+</span>
+        </summary>
+        <p class="mt-4 text-muted max-w-[60ch]">Pomagam nadać uprawnienia w&nbsp;Krajowym Systemie e-Faktur, a&nbsp;faktury zakupowe pobieram stamtąd sama. Nie musisz ich do mnie przesyłać.</p>
+      </details>
+      <details class="group py-6">
+        <summary class="flex justify-between gap-6 items-start rounded">
+          <h3 class="text-xl sm:text-2xl transition-colors">Zakładam firmę. Od czego zacząć?</h3>
+          <span class="plus serif text-3xl leading-none text-sky shrink-0" aria-hidden="true">+</span>
+        </summary>
+        <p class="mt-4 text-muted max-w-[60ch]">Od rozmowy, zanim złożysz wniosek do CEIDG. Wybór formy opodatkowania, ulgi na start i&nbsp;preferencyjnego ZUS wpływa na koszty przez cały pierwszy rok.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Umów konsultację (Google Calendar: harmonogram spotkań) -->
+  <!-- Wklej link do strony rezerwacji w data-booking-url, np. https://calendar.google.com/calendar/appointments/schedules/XXXX?gv=true -->
+  <section id="konsultacja" class="mx-auto max-w-6xl px-5 sm:px-8 pb-20 md:pb-28 scroll-mt-16" data-booking-url="">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-12 items-start">
+      <div class="md:col-span-4">
+        <h2 class="text-4xl sm:text-5xl">Umów bezpłatną konsultację</h2>
+        <p class="mt-5 text-lg text-ink-soft">Około 20&nbsp;minut przez telefon lub Google Meet. Opowiadasz o&nbsp;swojej firmie, a&nbsp;ja mówię, jak mogę pomóc i&nbsp;ile to będzie kosztować. Bez zobowiązań.</p>
+      </div>
+      <div class="md:col-span-8 rounded-2xl bg-sheet overflow-hidden" style="box-shadow: var(--shadow-raised)">
+        <div id="bookingFrame" class="hidden">
+          <iframe title="Kalendarz rezerwacji konsultacji z Karoliną Lis" class="block w-full h-[640px] border-0" loading="lazy"></iframe>
+        </div>
+        <!-- Kalendarz rezerwacji (wersja demo, działa bez serwera) -->
+        <div id="bookingFallback" class="bk">
+          <div class="bk-cal">
+            <div class="bk-head">
+              <h3 id="bkMonth" class="serif text-2xl" aria-live="polite"></h3>
+              <div class="bk-nav">
+                <button type="button" id="bkPrev" aria-label="Poprzedni miesiąc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button type="button" id="bkNext" aria-label="Następny miesiąc"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </div>
+            </div>
+            <div class="bk-dow" aria-hidden="true"><span>pn</span><span>wt</span><span>śr</span><span>cz</span><span>pt</span><span>sb</span><span>nd</span></div>
+            <div id="bkDays" class="bk-days num" role="grid" aria-label="Wybierz dzień konsultacji"></div>
+            <p class="bk-legend"><span class="bk-dot" aria-hidden="true"></span>dni z&nbsp;wolnymi terminami</p>
+          </div>
+          <div class="bk-side">
+            <div id="bkStepTime">
+              <p class="text-sm text-muted">Wybrany dzień</p>
+              <p id="bkDayLabel" class="serif text-xl mt-0.5">Wybierz dzień w&nbsp;kalendarzu</p>
+              <div id="bkSlots" class="bk-slots num" role="group" aria-label="Dostępne godziny"></div>
+            </div>
+            <form id="bkForm" class="bk-form hidden" novalidate>
+              <p class="text-sm text-muted">Twój termin</p>
+              <p id="bkChosen" class="serif text-xl mt-0.5"></p>
+              <label class="block mt-4"><span class="text-sm font-medium">Imię i&nbsp;nazwisko</span><input class="field mt-1.5" name="imie" autocomplete="name" required></label>
+              <label class="block mt-3"><span class="text-sm font-medium">E-mail</span><input class="field mt-1.5" name="email" type="email" autocomplete="email" required></label>
+              <label class="flex gap-2.5 items-start mt-3 text-[0.8rem] leading-snug text-muted"><input type="checkbox" name="zgoda" required class="mt-0.5 h-4 w-4 shrink-0 accent-[#0F2A1F]"><span>Zgadzam się na przetwarzanie danych w&nbsp;celu umówienia konsultacji. <a class="underline underline-offset-2 hover:text-ink" href="polityka-prywatnosci.html">Polityka prywatności</a>.</span></label>
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <button class="btn btn-primary !py-2.5" type="submit">Zarezerwuj</button>
+                <button class="bk-back" type="button" id="bkBack">Zmień godzinę</button>
+              </div>
+              <p id="bkMsg" class="text-sm text-redink mt-3" role="status"></p>
+            </form>
+            <div id="bkDone" class="hidden" role="status">
+              <span class="bk-ok" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+              <p class="serif text-2xl mt-4">Termin zarezerwowany</p>
+              <p id="bkDoneText" class="mt-2 text-muted"></p>
+              <p class="mt-3 text-[0.8rem] text-muted">To wersja demonstracyjna. Rezerwacja nie została nigdzie wysłana.</p>
+              <button class="bk-back mt-5" type="button" id="bkAgain">Wybierz inny termin</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt" class="mx-auto max-w-6xl px-5 sm:px-8 pb-24 md:pb-32 scroll-mt-16">
+    <div class="rounded-[1.75rem] bg-sheet p-7 sm:p-12 grid md:grid-cols-12 gap-12" style="box-shadow: var(--shadow-float)">
+      <div class="md:col-span-5">
+        <h2 class="text-4xl sm:text-5xl">Zostaw księgowość mnie</h2>
+        <p class="mt-5 text-ink-soft text-lg">Skup się na tym, co rozwija Twój biznes. Napisz kilka słów o&nbsp;swojej firmie albo zadzwoń. Odpowiem, doradzę i&nbsp;przygotuję bezpłatną wycenę.</p>
+        <dl class="mt-10 space-y-5">
+          <div><dt class="text-sm text-muted">Telefon</dt><dd class="serif text-2xl num"><a class="navlink" href="tel:+48000000000">+48 000 000 000</a></dd></div>
+          <div><dt class="text-sm text-muted">E-mail</dt><dd class="serif text-xl sm:text-2xl break-all"><a class="navlink" href="mailto:biuro@example.com">biuro@example.com</a></dd></div>
+          <div><dt class="text-sm text-muted">Gdzie pracuję</dt><dd class="text-lg">Online, dla firm z&nbsp;całej Polski</dd></div>
+        </dl>
+      </div>
+      <form id="contactForm" class="md:col-span-7 grid sm:grid-cols-2 gap-5" novalidate>
+        <label class="block">
+          <span class="text-sm font-medium">Imię i&nbsp;nazwisko</span>
+          <input class="field mt-2" name="imie" autocomplete="name" required>
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium">Telefon lub e-mail</span>
+          <input class="field mt-2" name="kontakt" required>
+        </label>
+        <label class="block sm:col-span-2">
+          <span class="text-sm font-medium">Forma działalności</span>
+          <select class="field mt-2" name="forma">
+            <option>JDG na ryczałcie</option>
+            <option>JDG na skali lub podatku liniowym</option>
+            <option>Spółka z o.o.</option>
+            <option>Spółka osobowa</option>
+            <option>Dopiero zakładam firmę</option>
+            <option>Inna / nie wiem</option>
+          </select>
+        </label>
+        <label class="block sm:col-span-2">
+          <span class="text-sm font-medium">Wiadomość <span class="text-muted font-normal">(opcjonalnie)</span></span>
+          <textarea class="field mt-2 min-h-[8rem]" name="wiadomosc" placeholder="Np. branża, liczba faktur w miesiącu, czy zatrudniasz pracowników"></textarea>
+        </label>
+        <label class="sm:col-span-2 flex gap-3 items-start text-sm text-muted">
+          <input type="checkbox" name="zgoda" required class="mt-1 h-4 w-4 accent-[#0F2A1F]">
+          <span>Zgadzam się na przetwarzanie moich danych w&nbsp;celu odpowiedzi na zapytanie. Administratorem danych jest Klar Księgowość Karolina Lis. Więcej w&nbsp;<a class="underline underline-offset-2 hover:text-ink" href="polityka-prywatnosci.html">polityce prywatności</a>.</span>
+        </label>
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+          <button class="btn btn-primary" type="submit">Wyślij zapytanie o&nbsp;wycenę</button>
+          <p id="formMsg" class="text-sm" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8 py-10 flex flex-col sm:flex-row gap-6 justify-between text-sm text-muted">
+    <div>
+      <img src="assets/logo-640.png" alt="Klar Księgowość Karolina Lis" class="h-6 w-auto" width="2042" height="316" loading="lazy">
+      <p class="mt-3">Biuro rachunkowe online<br>NIP 000-000-00-00 (przykładowy)</p>
+      <p class="mt-3 max-w-[46ch]">Strona demonstracyjna. Osoba, nazwa firmy, logo i&nbsp;dane kontaktowe są fikcyjne.</p>
+    </div>
+    <p class="sm:text-right"><a class="navlink num" href="tel:+48000000000">+48 000 000 000</a><br><a class="navlink" href="mailto:biuro@example.com">biuro@example.com</a><br>© <span id="year"></span> Klar Księgowość. <a class="navlink" href="polityka-prywatnosci.html">Polityka prywatności</a></p>
+  </div>
+</footer>
+
+<!-- Pasek kontaktu na telefonie -->
+<div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-sheet/95 backdrop-blur border-t border-line px-4 py-3 grid grid-cols-2 gap-3" style="box-shadow: 0 -8px 24px -12px rgba(15,42,31,.25)">
+  <a class="btn btn-ghost !py-2.5 !px-3 text-[0.95rem] whitespace-nowrap" href="tel:+48000000000">Zadzwoń</a>
+  <a class="btn btn-primary !py-2.5 !px-3 text-[0.95rem] whitespace-nowrap" href="#konsultacja">Umów konsultację</a>
+</div>
+
+<!-- Informacja o cookies -->
+<div id="cookieBar" class="cookie hidden fixed z-[55] left-4 right-4 bottom-[5.25rem] md:bottom-6 md:left-6 md:right-auto md:max-w-md rounded-2xl bg-sheet border border-line p-5" role="region" aria-label="Informacja o plikach cookies" style="box-shadow: var(--shadow-float)">
+  <p class="text-sm text-ink-soft leading-relaxed">Ta strona używa wyłącznie niezbędnych plików cookies i&nbsp;pamięci przeglądarki, żeby działała poprawnie. Nie używam cookies reklamowych ani analitycznych. Szczegóły znajdziesz w&nbsp;<a class="underline underline-offset-2 hover:text-ink" href="polityka-prywatnosci.html">polityce prywatności</a>.</p>
+  <button id="cookieOk" class="btn btn-primary !py-2 !px-5 text-sm mt-4" type="button">Rozumiem</button>
+</div>
+
+<script>
+  // Informacja o cookies
+  (function () {
+    const bar = document.getElementById('cookieBar');
+    let seen = false;
+    try { seen = localStorage.getItem('cookieInfo') === '1'; } catch (e) {}
+    if (seen) return;
+    bar.classList.remove('hidden');
+    requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.add('is-on')));
+    document.getElementById('cookieOk').addEventListener('click', () => {
+      try { localStorage.setItem('cookieInfo', '1'); } catch (e) {}
+      bar.remove();
+    });
+  })();
+
+  // Kalendarz rezerwacji
+  (function () {
+    const url = document.getElementById('konsultacja').dataset.bookingUrl.trim();
+    if (!url) return;
+    document.querySelector('#bookingFrame iframe').src = url;
+    document.getElementById('bookingFrame').classList.remove('hidden');
+    document.getElementById('bookingFallback').remove();
+  })();
+
+  // Menu mobilne
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    const open = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!open));
+    mobileMenu.classList.toggle('hidden', open);
+    mobileMenu.classList.toggle('flex', !open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menuBtn.click()));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Kalendarz podatkowy
+  (function () {
+    const MONTHS = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+    const DAYS = ['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
+
+    function easter(y) {
+      const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4,
+        f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30,
+        i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+        month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+      return new Date(y, month - 1, day);
+    }
+    const holidayCache = {};
+    function holidays(y) {
+      if (holidayCache[y]) return holidayCache[y];
+      const e = easter(y);
+      const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      const list = [[0,1],[0,6],[4,1],[4,3],[7,15],[10,1],[10,11],[11,25],[11,26]].map(([m, d]) => new Date(y, m, d));
+      if (y >= 2025) list.push(new Date(y, 11, 24)); // Wigilia wolna od 2025 r.
+      list.push(add(e, 1), add(e, 60)); // Poniedziałek Wielkanocny, Boże Ciało
+      return (holidayCache[y] = new Set(list.map(d => d.toDateString())));
+    }
+    function businessDay(d) {
+      const x = new Date(d);
+      while (x.getDay() === 0 || x.getDay() === 6 || holidays(x.getFullYear()).has(x.toDateString())) x.setDate(x.getDate() + 1);
+      return x;
+    }
+
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const items = [];
+    for (let i = 0; i < 4; i++) {
+      const y = today.getFullYear(), m = today.getMonth() + i;
+      items.push({ date: new Date(y, m, 20), what: 'ZUS i zaliczka na PIT/CIT' });
+      items.push({ date: new Date(y, m, 25), what: 'VAT i plik JPK_V7' });
+    }
+    for (const y of [today.getFullYear(), today.getFullYear() + 1]) {
+      items.push({ date: new Date(y, 0, 31), what: 'PIT-11 i PIT-4R za pracowników' });
+      items.push({ date: new Date(y, 2, 31), what: 'Zeznanie CIT-8 za rok obrotowy' });
+      items.push({ date: new Date(y, 3, 30), what: 'Zeznanie roczne PIT-36, 36L, 28' });
+    }
+    const upcoming = items
+      .map(it => ({ ...it, due: businessDay(it.date) }))
+      .filter(it => it.due >= today)
+      .sort((a, b) => a.due - b.due)
+      .slice(0, 4);
+
+    const SHORT = ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'];
+    const fmt = d => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+    document.getElementById('today').textContent = `${DAYS[today.getDay()]}, ${fmt(today)} ${today.getFullYear()}`;
+
+    const ol = document.getElementById('deadlines');
+    upcoming.forEach((it, idx) => {
+      const days = Math.round((it.due - today) / 86400000);
+      const left = days === 0 ? 'dziś' : days === 1 ? 'jutro' : `za ${days} dni`;
+      const moved = it.due.getTime() !== it.date.getTime();
+      const li = document.createElement('li');
+      li.className = 'entry flex items-center gap-4 py-4';
+      li.style.transitionDelay = `${250 + idx * 140}ms`;
+      const urgent = days <= 7;
+      li.innerHTML = `
+        <span class="date-tile ${idx === 0 ? 'is-next' : ''} shrink-0 flex flex-col items-center justify-center leading-none" aria-hidden="true"><span class="serif text-[1.45rem]">${it.due.getDate()}</span><span class="text-[0.7rem] mt-1 ${idx === 0 ? 'text-paper/75' : 'text-muted'}">${SHORT[it.due.getMonth()]}</span></span>
+        <span class="min-w-0 flex-1 flex flex-col leading-snug"><span class="font-medium">${it.what}</span>${moved ? '<span class="text-[0.8rem] text-muted">przesunięty z ' + fmt(it.date) + '</span>' : ''}</span>
+        <span class="shrink-0 rounded-full px-2.5 py-1 text-[0.78rem] whitespace-nowrap ${urgent ? 'bg-redink/10 text-redink font-semibold' : 'bg-paper text-muted'}">${left}</span>`;
+      ol.appendChild(li);
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => ol.classList.add('entries-ready')));
+  })();
+
+  // Kalendarz rezerwacji (demo): dni robocze bez świąt, od jutra do 8 tygodni naprzód
+  (function () {
+    const root = document.getElementById('bookingFallback');
+    if (!root) return;
+    const MONTHS_NOM = ['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'];
+    const MONTHS_GEN = ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+    const DAYS = ['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
+    const HOURS = ['9:00','9:30','10:30','11:00','12:30','13:30','14:00','15:30','16:00'];
+    const easter = y => {
+      const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+        h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+      return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+    };
+    const isHoliday = d => {
+      const y = d.getFullYear(), e = easter(y), list = [[0,1],[0,6],[4,1],[4,3],[7,15],[10,1],[10,11],[11,24],[11,25],[11,26]].map(([m, x]) => new Date(y, m, x));
+      list.push(new Date(y, e.getMonth(), e.getDate() + 1), new Date(y, e.getMonth(), e.getDate() + 60));
+      return list.some(x => x.toDateString() === d.toDateString());
+    };
+    // Wolne godziny zależą od daty, więc dla danego dnia są zawsze takie same
+    const slotsFor = d => {
+      let s = d.getFullYear() * 400 + d.getMonth() * 32 + d.getDate();
+      const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+      return HOURS.filter(() => rnd() > 0.45);
+    };
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const first = new Date(today); first.setDate(first.getDate() + 1);
+    const last = new Date(today); last.setDate(last.getDate() + 56);
+    const bookable = d => d >= first && d <= last && d.getDay() % 6 !== 0 && !isHoliday(d) && slotsFor(d).length > 0;
+
+    const $ = id => document.getElementById(id);
+    const els = { month: $('bkMonth'), days: $('bkDays'), prev: $('bkPrev'), next: $('bkNext'), dayLabel: $('bkDayLabel'), slots: $('bkSlots'),
+      step: $('bkStepTime'), form: $('bkForm'), chosen: $('bkChosen'), msg: $('bkMsg'), done: $('bkDone'), doneText: $('bkDoneText') };
+    let view = new Date(first.getFullYear(), first.getMonth(), 1);
+    let picked = null, time = null;
+    const fmt = d => `${DAYS[d.getDay()]}, ${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`;
+
+    function renderMonth() {
+      els.month.textContent = `${MONTHS_NOM[view.getMonth()]} ${view.getFullYear()}`;
+      els.prev.disabled = view <= new Date(first.getFullYear(), first.getMonth(), 1);
+      els.next.disabled = view >= new Date(last.getFullYear(), last.getMonth(), 1);
+      els.days.innerHTML = '';
+      const offset = (view.getDay() + 6) % 7;
+      for (let i = 0; i < offset; i++) els.days.appendChild(document.createElement('span'));
+      const n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+      for (let day = 1; day <= n; day++) {
+        const d = new Date(view.getFullYear(), view.getMonth(), day);
+        const ok = bookable(d);
+        const el = document.createElement(ok ? 'button' : 'span');
+        el.className = 'bk-day' + (d.getTime() === today.getTime() ? ' is-today' : '');
+        el.textContent = day;
+        if (ok) {
+          el.type = 'button';
+          el.setAttribute('aria-label', fmt(d) + ', wolne terminy');
+          el.setAttribute('aria-pressed', String(!!picked && picked.getTime() === d.getTime()));
+          el.addEventListener('click', () => { picked = d; time = null; renderMonth(); renderSlots(); });
+        }
+        els.days.appendChild(el);
+      }
+    }
+    function renderSlots() {
+      els.dayLabel.textContent = picked ? fmt(picked) : 'Wybierz dzień w kalendarzu';
+      els.slots.innerHTML = '';
+      if (!picked) { els.slots.innerHTML = '<p class="bk-empty">Dni z wolnymi terminami są oznaczone zieloną kropką.</p>'; return; }
+      slotsFor(picked).forEach(h => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'bk-slot'; b.textContent = h;
+        b.setAttribute('aria-pressed', String(h === time));
+        b.addEventListener('click', () => { time = h; showForm(); });
+        els.slots.appendChild(b);
+      });
+    }
+    function showForm() {
+      els.chosen.textContent = `${fmt(picked)}, godz. ${time}`;
+      els.msg.textContent = '';
+      els.step.classList.add('hidden'); els.done.classList.add('hidden'); els.form.classList.remove('hidden');
+      els.form.imie.focus();
+    }
+    function showTime() {
+      els.form.classList.add('hidden'); els.done.classList.add('hidden'); els.step.classList.remove('hidden');
+      renderSlots();
+    }
+    els.prev.addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); renderMonth(); });
+    els.next.addEventListener('click', () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); renderMonth(); });
+    $('bkBack').addEventListener('click', showTime);
+    $('bkAgain').addEventListener('click', () => { picked = null; time = null; els.form.reset(); renderMonth(); showTime(); });
+    els.form.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = els.form;
+      if (!f.imie.value.trim()) { els.msg.textContent = 'Wpisz imię i nazwisko.'; return; }
+      if (!/^\S+@\S+\.\S+$/.test(f.email.value.trim())) { els.msg.textContent = 'Wpisz poprawny adres e-mail.'; return; }
+      if (!f.zgoda.checked) { els.msg.textContent = 'Zaznacz zgodę na przetwarzanie danych.'; return; }
+      els.doneText.textContent = `${fmt(picked)}, godz. ${time}. Potwierdzenie i link do spotkania wyślę na ${f.email.value.trim()}.`;
+      els.form.classList.add('hidden'); els.done.classList.remove('hidden');
+    });
+    renderMonth(); renderSlots();
+  })();
+
+  // Formularz zapytania (demo)
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target, msg = document.getElementById('formMsg');
+    if (!f.imie.value.trim() || !f.kontakt.value.trim()) {
+      msg.textContent = 'Wpisz imię i nazwisko oraz telefon lub e-mail.';
+      msg.className = 'text-sm text-redink'; return;
+    }
+    if (!f.zgoda.checked) {
+      msg.textContent = 'Zaznacz zgodę na przetwarzanie danych, abym mogła odpowiedzieć.';
+      msg.className = 'text-sm text-redink'; return;
+    }
+    // Wersja demo: nic nie jest wysyłane, pokazujemy tylko potwierdzenie
+    const name = f.imie.value.trim().split(/\s+/)[0];
+    msg.textContent = `Dziękuję, ${name}! Zapytanie zostało wysłane. Odpowiem z wyceną w ciągu jednego dnia roboczego. (Wersja demonstracyjna: wiadomość nie została nigdzie wysłana.)`;
+    msg.className = 'text-sm text-ink';
+    f.reset();
+  });
+</script>
+</body>
+</html>
